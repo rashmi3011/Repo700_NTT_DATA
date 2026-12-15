@@ -1,0 +1,83 @@
+{
+  "schema_version": 93,
+  "flavor": "RTDashboard_Regular",
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "minRefreshRate": "30s",
+    "fallbackRefreshRate": "1m",
+    "minRefreshRate_V2": "30s",
+    "minRefreshRate_V3": "30s"
+  },
+  "tiles": [
+    {
+      "id": "e5455e85-f466-4d85-9721-ab20c735010f",
+      "title": "New Tile",
+      "visualType": "card",
+      "pageId": "b31a710d-c11e-4339-945c-175d953b0d4a",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 10
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "5fd9e4bb-adcb-4ee7-aaa4-5d10146b51e8"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": null,
+        "colorRulesDisabled": false,
+        "colorRules": []
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "7dfe454e-c442-4e84-adc3-8d747df217b4",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "1c2871a7-db27-44db-8f92-91d102dbe772",
+      "kind": "kusto-trident",
+      "name": "EVENTHOUSE",
+      "clusterUri": "",
+      "databaseArtifactId": "aedb2d16-af97-4030-a428-21b19e06a2e8",
+      "database": "9e06a2e8-21b1-a428-4030-af97aedb2d16",
+      "workspace": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "b31a710d-c11e-4339-945c-175d953b0d4a"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "1c2871a7-db27-44db-8f92-91d102dbe772"
+      },
+      "text": "stock\n| count",
+      "id": "5fd9e4bb-adcb-4ee7-aaa4-5d10146b51e8",
+      "usedVariables": []
+    }
+  ],
+  "embeddedApps": []
+}

@@ -1,0 +1,2 @@
+dependencies:
+  - matplotlib==3.11.2

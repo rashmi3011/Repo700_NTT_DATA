@@ -1,0 +1,71 @@
+[
+  {
+    "uniqueIdentifier": "fd71f760-7031-49be-8a01-66030a62e81a",
+    "payload": {
+      "name": "NewRTDashboard_1",
+      "description": "Container Description",
+      "type": "kqlQueries"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "1f80751c-5276-41b0-ad25-50270001f3a4",
+    "payload": {
+      "name": "EVENTHOUSE event",
+      "runSettings": {
+        "isStopped": false,
+        "executionIntervalInSeconds": 60
+      },
+      "query": {
+        "queryString": "stock\n| count"
+      },
+      "eventhouseItem": {
+        "itemId": "9e06a2e8-21b1-a428-4030-af97aedb2d16",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemType": "KustoDatabase"
+      },
+      "queryParameters": [],
+      "metadata": {
+        "workspaceId": "e5658eed-a39d-4d40-a0d3-7fef00640f5f",
+        "dashboardId": "875d5acc-6a91-45e2-8ef9-60cdc569c4c3",
+        "visualId": "e5455e85-f466-4d85-9721-ab20c735010f"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "fd71f760-7031-49be-8a01-66030a62e81a"
+      }
+    },
+    "type": "kqlSource-v1"
+  },
+  {
+    "uniqueIdentifier": "e8d3459f-b323-44c4-8ab1-fe437c975346",
+    "payload": {
+      "name": "EVENTHOUSE event",
+      "parentContainer": {
+        "targetUniqueIdentifier": "fd71f760-7031-49be-8a01-66030a62e81a"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"steps\":[{\"id\":\"7d4934e5-0527-41f4-a362-a01c860f3236\",\"name\":\"SourceEventStep\",\"rows\":[{\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"1f80751c-5276-41b0-ad25-50270001f3a4\"}],\"kind\":\"SourceReference\",\"name\":\"SourceSelector\"}]}],\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.3.1\"}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "4d2f07e2-6efd-49a3-9acc-69cd2e50dea5",
+    "payload": {
+      "name": "rule_new_tile",
+      "parentContainer": {
+        "targetUniqueIdentifier": "fd71f760-7031-49be-8a01-66030a62e81a"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"EventTrigger\",\"templateVersion\":\"1.3.1\",\"steps\":[{\"name\":\"FieldsDefaultsStep\",\"id\":\"65a4f74e-4e49-47f4-bb62-c86054f74111\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"e8d3459f-b323-44c4-8ab1-fe437c975346\"}],\"name\":\"event\"}]}]},{\"name\":\"EventDetectStep\",\"id\":\"00892785-1862-4545-930a-2897096cfc47\",\"rows\":[{\"name\":\"EventFieldSelector\",\"kind\":\"EventField\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"Count\"}]},{\"name\":\"NumberValueCondition\",\"kind\":\"NumberValueCondition\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"IsGreaterThan\"},{\"name\":\"threshold\",\"type\":\"number\",\"value\":50000.0}]}]},{\"name\":\"ActStep\",\"id\":\"820d5f1f-c933-4eea-96cf-5706b04e1add\",\"rows\":[{\"name\":\"TeamsBinding\",\"kind\":\"TeamsMessage\",\"arguments\":[{\"name\":\"messageLocale\",\"type\":\"string\",\"value\":\"en-us\"},{\"name\":\"recipients\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"FABRIC_NEW_PORTAL@rashmi3011soutlook.onmicrosoft.com\"}]},{\"name\":\"headline\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"Activator alert\"}]},{\"name\":\"optionalMessage\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"The condition has been met\"}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[]}]}]}]}",
+        "settings": {
+          "shouldRun": true,
+          "shouldApplyRuleOnUpdate": false
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  }
+]

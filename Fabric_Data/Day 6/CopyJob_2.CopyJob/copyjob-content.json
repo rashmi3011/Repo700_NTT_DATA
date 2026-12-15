@@ -1,0 +1,54 @@
+{
+  "properties": {
+    "jobMode": "Batch",
+    "source": {
+      "type": "ODataResource",
+      "connectionSettings": {
+        "type": "OData",
+        "externalReferences": {
+          "connection": "6b6241b0-969b-4c0e-bf5e-9668ece72d25"
+        }
+      },
+      "additionalSettings": {
+        "protocolSettings": {}
+      }
+    },
+    "destination": {
+      "type": "DataWarehouseTable",
+      "connectionSettings": {
+        "type": "DataWarehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "2a5e6351-d721-a132-4386-ef3eea1c3d70",
+          "endPoint": "ibybvz5encxu3h7j3xfpxzq5ia-5whglzm5unae3igtp7xqazapl4.datawarehouse.fabric.microsoft.com"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00",
+      "retry": 0
+    }
+  },
+  "activities": [
+    {
+      "id": "bd9e37a5-717e-4097-a30e-9fd3b0cab7a5",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "path": "Customers"
+          },
+          "protocolSettings": {}
+        },
+        "destination": {
+          "tableOption": "autoCreate",
+          "writeBehavior": "Append",
+          "datasetSettings": {
+            "schema": "dbo",
+            "table": "Customers"
+          }
+        },
+        "enableStaging": true
+      }
+    }
+  ]
+}

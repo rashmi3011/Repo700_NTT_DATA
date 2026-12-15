@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Report_realtime"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9c770cfb-6b9c-952e-4c13-06ac7a4ab4fe"
+  }
+}

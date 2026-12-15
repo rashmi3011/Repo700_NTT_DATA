@@ -1,0 +1,148 @@
+table 'Kusto Query Result'
+	lineageTag: beaf6564-f446-4aca-9dc5-a685f4bb5ebb
+
+	column time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6a0aefc7-237f-4abd-a62c-f19c3e213909
+		summarizeBy: none
+		sourceColumn: time
+
+		annotation SummarizationSetBy = Automatic
+
+	column symbol
+		dataType: string
+		lineageTag: 8e5dc721-5ec0-4450-900f-e92115748848
+		summarizeBy: none
+		sourceColumn: symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: 2c11e1d6-5856-435f-8e92-fa75c485fd2e
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column securityType
+		dataType: string
+		lineageTag: b4f104e5-4115-42e0-aa49-fb325248b7e6
+		summarizeBy: none
+		sourceColumn: securityType
+
+		annotation SummarizationSetBy = Automatic
+
+	column bidPrice
+		dataType: double
+		lineageTag: bf8e2dcb-c375-46f9-86f8-08ce1a6a295f
+		summarizeBy: sum
+		sourceColumn: bidPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column bidSize
+		dataType: int64
+		formatString: 0
+		lineageTag: 27ec9333-3301-4d05-8625-4fa6b6d5b601
+		summarizeBy: sum
+		sourceColumn: bidSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column askPrice
+		dataType: int64
+		formatString: 0
+		lineageTag: 6da055fb-c369-4705-929b-8246125d872c
+		summarizeBy: sum
+		sourceColumn: askPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column askSize
+		dataType: int64
+		formatString: 0
+		lineageTag: 6179de19-94e1-4e85-8dc3-a45846f1b46b
+		summarizeBy: sum
+		sourceColumn: askSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastSalePrice
+		dataType: double
+		lineageTag: d468d7bc-80a3-4d0e-83e3-ef9f0e689579
+		summarizeBy: sum
+		sourceColumn: lastSalePrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lastSaleSize
+		dataType: int64
+		formatString: 0
+		lineageTag: ceead2fa-5a3f-45f2-bf2b-3c1baea3e8fd
+		summarizeBy: sum
+		sourceColumn: lastSaleSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume
+		dataType: int64
+		formatString: 0
+		lineageTag: 73f96b6e-f59e-4d2a-bc3d-948f0c4ac865
+		summarizeBy: sum
+		sourceColumn: volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column marketPercent
+		dataType: double
+		lineageTag: b51cfc56-e817-4cba-9d60-6c15ce6d2de9
+		summarizeBy: sum
+		sourceColumn: marketPercent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column seq
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d28e1b0-34f1-42da-9b70-a645249ad2eb
+		summarizeBy: sum
+		sourceColumn: seq
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastUpdated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: bb595f19-88a4-4fba-92c3-e5da0296bd74
+		summarizeBy: none
+		sourceColumn: lastUpdated
+
+		annotation SummarizationSetBy = Automatic
+
+	column lastSaleTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0319a1dd-0a3d-45f1-8a44-ab46708804ad
+		summarizeBy: none
+		sourceColumn: lastSaleTime
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Kusto Query Result' = m
+		mode: directQuery
+		source =
+				let
+				Source = AzureDataExplorer.Contents("https://trd-tvxvaq95xhkpq9rv18.z1.kusto.fabric.microsoft.com", "EVENTHOUSE", "stock", [])
+				in
+				Source
+
+	annotation PBI_ResultType = Table
+

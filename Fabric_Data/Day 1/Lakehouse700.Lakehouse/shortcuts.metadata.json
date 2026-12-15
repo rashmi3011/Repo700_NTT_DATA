@@ -1,0 +1,14 @@
+[
+  {
+    "name": "data",
+    "path": "/Files",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "066ce6b6-9ce9-4eb3-bde0-e0599471c692",
+        "location": "https://storage54544.dfs.core.windows.net",
+        "subpath": "/data"
+      }
+    }
+  }
+]

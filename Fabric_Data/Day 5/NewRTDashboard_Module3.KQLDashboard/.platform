@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDashboard",
+    "displayName": "NewRTDashboard_Module3",
+    "description": "NewRTDashboard_Module3"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "13bd649e-75a2-bd13-4821-cd39b6b2decb"
+  }
+}

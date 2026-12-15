@@ -1,0 +1,183 @@
+{
+  "schema_version": 93,
+  "flavor": "RTDashboard_Regular",
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "fallbackRefreshRate": "1m",
+    "minRefreshRate": "10s",
+    "minRefreshRate_V2": "5s",
+    "minRefreshRate_V3": "1s"
+  },
+  "tiles": [
+    {
+      "id": "f2de4488-22a6-46b7-b5df-7bd923fb816e",
+      "title": "Avg Price by symbol",
+      "visualType": "bar",
+      "pageId": "7bde462b-a9fe-4fa7-955a-55614a513787",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 11,
+        "height": 12
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "0991be2f-dfaa-4299-aad7-44e0d88611d9"
+      },
+      "visualOptions": {
+        "multipleYAxes": {
+          "base": {
+            "id": "-1",
+            "label": "",
+            "columns": [],
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "yAxisScale": "linear",
+            "horizontalLines": []
+          },
+          "additional": [],
+          "showMultiplePanels": false
+        },
+        "seriesColors": {
+          "AvgPrice": "color--(28)",
+          "Trades": "color--(0)"
+        },
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumnTitle": "",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "xAxisScale": "linear",
+        "verticalLine": "",
+        "crossFilter": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "forceAxisTicks": false,
+        "drillthrough": []
+      }
+    },
+    {
+      "id": "795dded2-b5b2-4064-9131-451f5c0aeba5",
+      "title": "Avg Price by Sector",
+      "visualType": "pie",
+      "pageId": "7bde462b-a9fe-4fa7-955a-55614a513787",
+      "layout": {
+        "x": 11,
+        "y": 0,
+        "width": 9,
+        "height": 12
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "cbef2a86-afd8-450c-b8de-5f4fd0f0fe48"
+      },
+      "visualOptions": {
+        "hideLegend": false,
+        "legendLocation": "bottom",
+        "xColumn": null,
+        "yColumns": null,
+        "seriesColumns": null,
+        "crossFilter": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "labelDisabled": false,
+        "pie__label": [
+          "name",
+          "percentage"
+        ],
+        "tooltipDisabled": false,
+        "pie__tooltip": [
+          "name",
+          "percentage",
+          "value"
+        ],
+        "pie__orderBy": "size",
+        "pie__kind": "pie",
+        "pie__topNSlices": null,
+        "seriesColors": {
+          "mediaentertainment": "color--(28)",
+          "retailing": "color--(27)",
+          "softwareservices": "color--(0)"
+        },
+        "drillthrough": []
+      }
+    }
+  ],
+  "baseQueries": [
+    {
+      "id": "b31689cc-445b-42e1-9600-103d2a73e5f9",
+      "queryId": "da7bca6f-20b6-4ea9-8bce-b5c811553142",
+      "variableName": "BaseQuery"
+    }
+  ],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "509d1e0b-444e-4a80-90ac-935f97d26144",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "kind": "kusto-trident",
+      "clusterUri": "",
+      "name": "EVENTHOUSE",
+      "databaseArtifactId": "aedb2d16-af97-4030-a428-21b19e06a2e8",
+      "database": "9e06a2e8-21b1-a428-4030-af97aedb2d16",
+      "workspace": "00000000-0000-0000-0000-000000000000",
+      "id": "e6dddd5f-f023-4df9-9781-815b14038568"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "7bde462b-a9fe-4fa7-955a-55614a513787"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "e6dddd5f-f023-4df9-9781-815b14038568"
+      },
+      "text": "BaseQuery\r\n| summarize Trades=count(), AvgPrice=avg(bidPrice) by symbol\r\n| top 10 by Trades\r\n",
+      "id": "0991be2f-dfaa-4299-aad7-44e0d88611d9",
+      "usedVariables": [
+        "BaseQuery"
+      ]
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "e6dddd5f-f023-4df9-9781-815b14038568"
+      },
+      "text": "BaseQuery\r\n| summarize Trades=count(), AvgPrice=avg(bidPrice) by sector\r\n| sort by Trades desc\r\n",
+      "id": "cbef2a86-afd8-450c-b8de-5f4fd0f0fe48",
+      "usedVariables": [
+        "BaseQuery"
+      ]
+    },
+    {
+      "id": "da7bca6f-20b6-4ea9-8bce-b5c811553142",
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "e6dddd5f-f023-4df9-9781-815b14038568"
+      },
+      "text": "stock\n| where ['time'] > ago(1m)",
+      "usedVariables": []
+    }
+  ],
+  "embeddedApps": []
+}
